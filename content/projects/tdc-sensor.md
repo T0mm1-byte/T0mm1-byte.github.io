@@ -1,5 +1,5 @@
 ---
-title: TDC Sensor
+title: CPA attack on hardware AES using a TDC sensor
 summary: Building a TDC sensor on an FPGA to measure the power consumption of my own AES core and recover its key with a side-channel attack.
 date: '2026-12-05'
 series: tdc-sensor
