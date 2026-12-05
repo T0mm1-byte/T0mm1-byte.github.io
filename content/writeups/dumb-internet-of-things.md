@@ -18,11 +18,11 @@ Flag structure: S3D{...}
 
 ## Overview
 
-The challenge is composed by a .bin file, the dump of a firmware.
+The challenge is composed of a .bin file, the dump of a firmware.
 
 ## Solution
 
-The first thing I did was using "binwalk -e --term dump.bin" to extract the squashfs file system. Searching for some custom binaries in /usr/bin I foundrunProcess. I opened it in IDA and started analyzing it. The flow is pretty simple: it uses the mbedtls functions to establish an ssl connection to a server, sends a request to it, attends a response and then ends. To get the flag I tried to do the same. I identified when the device sends the request:
+The first thing I did was using "binwalk -e --term dump.bin" to extract the squashfs file system. Searching for some custom binaries in /usr/bin I found runProcess. I opened it in IDA and started analyzing it. The flow is pretty simple: it uses the mbedtls functions to establish an ssl connection to a server, sends a request to it, waits for a response and then ends. To get the flag I tried to do the same. I identified when the device sends the request:
 
 <img src="/images/writeups/9a12e81e-35e0-48cb-a4e8-671e6ef5de4f.png" alt="Figure from the Dumb Internet Of Things writeup" width="688" height="568" loading="lazy">
 
@@ -49,7 +49,3 @@ The payload and the payload size:
 <img src="/images/writeups/3284387f-e6df-4de9-adbe-2e22caa44717.png" alt="Figure from the Dumb Internet Of Things writeup" width="858" height="104" loading="lazy">
 
 Then I did the same request and got the flag *S3D{They_d0nt_mak3_like_th3y_u5ed_to}*
-
-## Sources
-
-mbedtls info: <https://sourcevu.sysprogs.com/stm32/Libraries/mbedTLS/symbols/>

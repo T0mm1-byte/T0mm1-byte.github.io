@@ -41,11 +41,11 @@ def encrypt(k, flag):
 
 ## Overview
 
-This challenge is made by the same files of it's [first part](https://github.com/T0mm1-byte/ctf-writeups/tree/main/FCSC/Connaitre%20Ses%20Tables) that I suggest to look at before reading this writeup. Obviously keys.bin is different this time and there is keys-public.bin to help to retrieve the key. 
+This challenge is made of the same files as its [first part](/writeups/connaitre-ses-tables/) that I suggest to look at before reading this writeup. Obviously keys.bin is different this time and there is key-public.bin to help to retrieve the key. 
 
 ## Solution
 
-The first thing I did was to run the solver.py that I wrote for the previous challenge but obviously it didn't work. Since AddRoundKey is embedded in Sbox it must be true that the scrambledSbox should be such that Sbox[state[i] ^ roundkey[i]] == scrambledSbox[state[i]]. Well, that is what I assumed for the first version but there is another case. The other two operation, ShiftRows and MixColumns, are linear so its possible to apply a mask at the scrambleSboxes that I'll customSboxes such that customSbox = scrambledSbox[i] ^ mask where mask is just one byte that may be the same or be different for each customSboxes. The mask is chosen in a way that it deletes itself at the end of the rounds. In this way it isn't strictly AES but the result is the same. The goal is to find a pair k, m such that Sbox[i] == customSbox[i ^ k] ^ m for each i. I decided to bruteforce it since try each combination k, m for 24 tables is feasible. 
+The first thing I did was to run the solver.py that I wrote for the previous challenge but obviously it didn't work. Since AddRoundKey is embedded in Sbox it must be true that the scrambledSbox should be such that Sbox[state[i] ^ roundkey[i]] == scrambledSbox[state[i]]. Well, that is what I assumed for the first version but there is another case. The other two operations, ShiftRows and MixColumns, are linear so it's possible to apply a mask to the scrambledSboxes, which I'll call customSboxes, such that customSbox = scrambledSbox[i] ^ mask where mask is just one byte that may be the same or be different for each customSboxes. The mask is chosen in a way that it deletes itself at the end of the rounds. In this way it isn't strictly AES but the result is the same. The goal is to find a pair k, m such that Sbox[i] == customSbox[i ^ k] ^ m for each i. I decided to bruteforce it since trying each combination k, m for 24 tables is feasible. 
 
 ```python
 from hashlib import sha256

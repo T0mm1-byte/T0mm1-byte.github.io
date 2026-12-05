@@ -10,11 +10,11 @@ repo: https://github.com/T0mm1-byte/ctf-writeups/tree/main/GreyCTF/Firmware
 
 ## Overview
 
-This challenge is composed by a .img file that is the imagine of the firmware.
+This challenge is composed of a .img file that is the image of the firmware.
 
 ## Solution
 
-I used "binwalk -e --term firmware.img" to see the sections and extract the squashfs file system. I then searched in it if there was a file with "grey" as string using "grep -rl "grey" ./". I found a file and when I opened it there was the the flag.
+I used "binwalk -e --term firmware.img" to see the sections and extract the squashfs file system. I then searched in it if there was a file with "grey" as string using "grep -rl "grey" ./". I found a file and when I opened it there was the flag.
 
 <img src="/images/writeups/9e66a13a-9b89-4986-b56c-bab10b7e9484.png" alt="Figure from the Firmware writeup" width="1798" height="233" loading="lazy">
 

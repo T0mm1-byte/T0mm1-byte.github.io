@@ -13,16 +13,16 @@ repo: https://github.com/T0mm1-byte/ctf-writeups/tree/main/L3akCTF/eXORbitant
 What is this circuit doing to the flag?
 
 ## Overview
-This challenge is composed by a .circ file and a .png file.
-The .circ file shows a digital circuit that takes the flag as input and encrypts it using 16 Xor ports.
+This challenge is composed of a .circ file and a .png file.
+The .circ file shows a digital circuit that takes the flag as input and encrypts it using 16 XOR gates.
 The .png file shows the result of the encryption in the memory.
 
 ## Solution
-Looking at the circuit I saw that the flag is divided in hextet and each bit of each hextet is used by multiple xor ports.
-Each xor port produces a bit of the encrypted hextet.
+Looking at the circuit I saw that the flag is divided in hextets and each bit of each hextet is used by multiple XOR gates.
+Each XOR gate produces a bit of the encrypted hextet.
 The goal is to find, for each encrypted hextet, which hextet makes it using that scheme.
-Since a hextet is just 2 bytes there are only 2^16 possible configuration and I found the correct one by bruteforce.
-After getting all the correct hextet I simply translated each byte in ascii and see the flag.
+Since a hextet is just 2 bytes there are only 2^16 possible configurations and I found the correct one by bruteforce.
+After getting all the correct hextets I simply translated each byte to ascii and saw the flag.
 
 ```python
 def HextetToChar(hextet):

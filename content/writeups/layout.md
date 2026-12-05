@@ -13,7 +13,7 @@ repo: https://github.com/T0mm1-byte/ctf-writeups/tree/main/L3akCTF/Layout%28baby
 I was drawing some metal layers for my integrated circuit layout, when I noticed some of them looked a little weird...
 
 ## Overview
-This challenge is composed by a .gds file. 
+This challenge is composed of a .gds file. 
 
 ## Solution
 I opened the file and clearly saw the flag:

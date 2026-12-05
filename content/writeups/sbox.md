@@ -17,11 +17,11 @@ Example: on the 4-bit input (x3, x2, x1, x0) = (1, 0, 0, 0), the output value wo
 
 ## Overview
 
-This chalenge is made of the image of a circuit.
+This challenge is made of the image of a circuit.
 
 ## Solution
 
-The request is pretty straightfoward, it could be done by hand but I wrote a python script to simulate the circuit.
+The request is pretty straightforward, it could be done by hand but I wrote a python script to simulate the circuit.
 
 ```python
 def XOR(x, y):

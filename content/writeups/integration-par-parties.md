@@ -19,7 +19,7 @@ This challenge is made of 2 .py files, one is a library and the other uses the f
 
 ## Solution
 
-The key I had to recover was appended at a 32 element buffer where each element is initialized as 0. The program xors each element of the array with some random values in a for loop and then write the ouput in a .txt file. The problem is that, because the nature of the nested for loops and the initial 0's, it's always possible to recover the original last element simply xoring all the 33 final elements.
+The key I had to recover was appended to a 32-element buffer where each element is initialized as 0. The program xors each element of the array with some random values in a for loop and then writes the output in a .txt file. The problem is that, because of the nature of the nested for loops and the initial 0's, it's always possible to recover the original last element simply xoring all the 33 final elements.
 
 ```python
 frames = [

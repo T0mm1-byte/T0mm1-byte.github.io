@@ -14,11 +14,11 @@ The crew sets their sights on an abandoned fertilizer plant, a desolate structur
 
 ## Overview
 
-This challenge is composed by a .pcapng file.
+This challenge is composed of a .pcapng file.
 
 ## Solution
 
-I opened the .pcapng using wireshark and saw it's a modbus communication, a protocol used by PLCs. There are three types of messages: the "reading registers" with func code 3, the "reading coils" with func code 1 and some unkown type with func code 102. I filtered the traffic for types (frame[0x49] == 0x01/0x03/0x66) and watched the results. All the packets with func code 1 and 3 are equal and they read only 0s. There is one packet with func code 102 with a different size from the other 102s.
+I opened the .pcapng using wireshark and saw it's a modbus communication, a protocol used by PLCs. There are three types of messages: the "reading registers" with func code 3, the "reading coils" with func code 1 and some unknown type with func code 102. I filtered the traffic for types (frame[0x49] == 0x01/0x03/0x66) and watched the results. All the packets with func code 1 and 3 are equal and they read only 0s. There is one packet with func code 102 with a different size from the other 102s.
 
 <img src="/images/writeups/81c02b69-9b5e-4f57-ac33-eb36bf62fb92.png" alt="Figure from the Shush Protocol writeup" width="1918" height="881" loading="lazy">
 

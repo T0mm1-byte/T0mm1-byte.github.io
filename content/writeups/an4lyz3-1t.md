@@ -16,7 +16,7 @@ Your objective is is to decode the signal and uncover the hidden message.
 
 ## Overview
 
-This challenge is composed by a .sal file. 
+This challenge is composed of a .sal file. 
 
 ## Solution
 
@@ -29,7 +29,3 @@ There is a single channel signal and the duration of each high and low is a mult
 <img src="/images/writeups/8436dbf9-6028-4b53-b14b-6b51dd30cd59.png" alt="Figure from the An4lyz3_1t writeup" width="383" height="867" loading="lazy">
 
 I got the flag: *ACSC{b4by4n4lyz3r_548e8c80e}*
-
-## Sources
-
-Async Serial analyzer: <https://www.saleae.com/support/protocol-analyzers/analyzer-user-guides/using-async-serial>

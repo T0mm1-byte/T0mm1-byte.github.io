@@ -46,11 +46,11 @@ Nothing to say, there is a docker file that has to be run.
 
 ## Solution
 
-The description tells that the algotihm is a faulty RSA-CRT. In the book "Serious Cryptography" I've found a mention to an attack specifically for RSA-CRT that allows to get d simply having a correct and an incorrect sign called Bellcore attack. 
+The description tells that the algorithm is a faulty RSA-CRT. In the book "Serious Cryptography" I've found a mention of an attack specifically for RSA-CRT that allows to get d simply having a correct and an incorrect signature, called Bellcore attack. 
 
 <img src="/images/writeups/2fe189f0-a984-436f-8add-3de6a42d9400.png" alt="Figure from the Un Truc Qui Cloche writeup" width="1080" height="927" loading="lazy">
 
-That's not the case unfortunately but it also mentions that there is a variant that allows to retrieve d knowing just one faulty sign and the plaintext submitted: exactly what I was looking for. I found more details about the attack in the paper "On the importance of eliminating errors in cryptographic protocols".
+That's not the case unfortunately but it also mentions that there is a variant that allows to retrieve d knowing just one faulty signature and the plaintext submitted: exactly what I was looking for. I found more details about the attack in the paper "On the importance of eliminating errors in cryptographic protocols".
 
 <img src="/images/writeups/e3e46072-4931-490c-9bbd-9006b8462469.png" alt="Figure from the Un Truc Qui Cloche writeup" width="925" height="348" loading="lazy">
 

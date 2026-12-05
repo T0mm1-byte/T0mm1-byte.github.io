@@ -15,7 +15,7 @@ I was thinking of an AES-128 key, and SCator, the genius, managed to recover my 
 
 ## Overview 
 
-This challenge is made of a .json file, that contains the encrypted flag and 10 couples message-leakage, and a .py file that shows how the encryption is implemented.
+This challenge is made of a .json file, that contains the encrypted flag and 10 message-leakage pairs, and a .py file that shows how the encryption is implemented.
 
 ## Solution
 

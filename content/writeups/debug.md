@@ -14,7 +14,7 @@ Your team has recovered a satellite dish that was used for transmitting the loca
 
 ## Overview
 
-This challenge is composed by a .sal file
+This challenge is composed of a .sal file
 
 ## Solution
 

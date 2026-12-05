@@ -23,7 +23,7 @@ This challenge is made of 2 .png files: one is the relationship between bits and
 
 ## Solution
 
-Pretty straightforward challenge, it could be done by hand but I prefered to write a python script.
+Pretty straightforward challenge, it could be done by hand but I preferred to write a python script.
 
 ```python
 LetterDiode = {"D": 0, "C": 1, "B": 2, "A": 3, "E": 4, "F": 5, "N": 6, "G": 7, "P": 8}

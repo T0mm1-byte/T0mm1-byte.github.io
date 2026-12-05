@@ -34,11 +34,11 @@ The flag is in FCSC{1234567890} format with 1234567890 to be replaced by the sec
 
 ## Overview 
 
-This challenge is made of two .csv file with power consumptions and a .png that shows them visually.
+This challenge is made of two .csv files with power consumptions and a .png that shows them visually.
 
 ## Solution
 
-First thing first, the exp_by_squaring function is literally the "square and multiply" function used by RSA algorithm and it's the part vulnerable to Simple Power Analysis (SPA, as the title suggests), a known vulnerability that permits to discover the exponent just looking at power traces since it considers one bit at a time and when it's 1 it does a multiplication more than when it's 0 and so it uses more power. From the image I saw that the square and multiply algorithm starts around sample 1500 so what happens before it's irrelevant. The idea is to relevate all the peaks in the last 500 samples and to give 1 to high peaks and 0 to smaller peaks. The problem is, as showed in the .png, that the medium power consumption increases over time so I couldn't use a stable treshold. To find the peaks I decided to detrend each sample by subtracting to him the median of the 25 samples before and after it. Doing this I could clearly see the peaks and I classified the single ones as 0 while multiple peaks in sequence as 1. After some tries I established the treshold for peaks at 0.015 and after verified the script with the user traces I launched it with the admin .csv.
+First things first, the exp_by_squaring function is literally the "square and multiply" function used by RSA algorithm and it's the part vulnerable to Simple Power Analysis (SPA, as the title suggests), a known vulnerability that permits to discover the exponent just looking at power traces since it considers one bit at a time and when it's 1 it does a multiplication more than when it's 0 and so it uses more power. From the image I saw that the square and multiply algorithm starts around sample 1500 so what happens before it's irrelevant. The idea is to detect all the peaks in the last 500 samples and to give 1 to high peaks and 0 to smaller peaks. The problem is, as showed in the .png, that the average power consumption increases over time so I couldn't use a stable threshold. To find the peaks I decided to detrend each sample by subtracting from it the median of the 25 samples before and after it. Doing this I could clearly see the peaks and I classified the single ones as 0 while multiple peaks in sequence as 1. After some tries I established the threshold for peaks at 0.015 and after verifying the script with the user traces I launched it with the admin .csv.
 
 ```python
 import csv

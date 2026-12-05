@@ -15,11 +15,11 @@ I have this simple chip, I want you to understand how it's works and then give m
 
 ## Overview
 
-This challenge is composed by a .jpg file that contains a circuit and a .csv that contains the inputs.
+This challenge is composed of a .jpg file that contains a circuit and a .csv that contains the inputs.
 
 ## Solution
 
-The circuit takes four bit as input and gives one bit as output. The circuit is made of npn transistors, a 6V generator and some 1ohm resistors. I saw that each input is connected only to the base of a transistor. The ones connected with input 0 and input 1 are in series so they must be both '1' to make corrent flows. Idem for input 2 and input 3. To get a '1' as output, the input must be '11xx' or 'xx11'. The .csv has 192 rows, that means the result will be 24 byte, probably the flag. I wrote a script to do the job.
+The circuit takes four bits as input and gives one bit as output. The circuit is made of npn transistors, a 6V generator and some 1ohm resistors. I saw that each input is connected only to the base of a transistor. The ones connected with input 0 and input 1 are in series so they must be both '1' to make current flow. Idem for input 2 and input 3. To get a '1' as output, the input must be '11xx' or 'xx11'. The .csv has 192 rows, that means the result will be 24 bytes, probably the flag. I wrote a script to do the job.
 
 ```python
 import csv

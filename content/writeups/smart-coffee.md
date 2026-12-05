@@ -15,7 +15,7 @@ A firmware update introduced unexpected behavior to a SmartCoffee device. Invest
 
 ## Overview
 
-This challenge is composed by an elf file and a .txt file.
+This challenge is composed of an elf file and a .txt file.
 
 ## Solution
 
@@ -23,7 +23,7 @@ The .txt file is pretty useless and the elf file simply does a dump of the EEPRO
 
 <img src="/images/writeups/a889e338-179f-4cb0-b5cc-7735c1d0c890.png" alt="Figure from the Smart Coffee writeup" width="450" height="371" loading="lazy">
 
-I noticed that the first and the third byte were the same and the format flag is QnQSec{} so I just tried to xor Q with 0x95 and use it as a key to xor each byte.
+I noticed that the first and the third byte were the same and the flag format is QnQSec{} so I just tried to xor Q with 0x95 and use it as a key to xor each byte.
 
 ```python
 dump = [0x95, 0xaa, 0x95, 0x97, 0xa1, 0xa7, 0xbf, 0xf7,

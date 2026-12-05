@@ -15,11 +15,11 @@ We intercepted a signal from the Master Builder's workshop. Looks like someone w
 
 ## Overview
 
-This file is composed by a .csv file.
+This challenge is composed of a .csv file.
 
 ## Solution
 
-I opened the .csv file and then I searched for the protocols used by Lego controllers. I searched for a match between the bits in the .csv and the protocols' formats. I looked at LEGO Power Functions RC, LEGO Powered UP, LEGO EV3 and even LEGO SPIKE Prime but I didn't find anything. I was kinda lost so I checked the hints. It was just UART. I don't know why to mention LEGO in the description if the challenge doesn't use any LEGO protocols but okay I guess. Since I had a .csv I opend it with PulseView and used the embedded UART analyzer. From the .csv I found the sampling frequency of 33377KHz and it worked.
+I opened the .csv file and then I searched for the protocols used by Lego controllers. I searched for a match between the bits in the .csv and the protocols' formats. I looked at LEGO Power Functions RC, LEGO Powered UP, LEGO EV3 and even LEGO SPIKE Prime but I didn't find anything. I was kinda lost so I checked the hints. It was just UART. I don't know why to mention LEGO in the description if the challenge doesn't use any LEGO protocols but okay I guess. Since I had a .csv I opened it with PulseView and used the embedded UART analyzer. From the .csv I found the sampling frequency of 33377KHz and it worked.
 
 
 

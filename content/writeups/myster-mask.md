@@ -21,11 +21,11 @@ The consumption traces provided in the traces.npz file to be loaded with numpy c
 
 ## Overview
 
-This challenge is made of two .npz files, one for the traces and one for the inputs, a .txt file, that containt ciphertext and iv, and a .py file that describes the encryption and the leak.
+This challenge is made of two .npz files, one for the traces and one for the inputs, a .txt file, that contains ciphertext and iv, and a .py file that describes the encryption and the leak.
 
 ## Solution
 
-I opened the file .py to see what the implementation written by Myster Mask does. Substantially it xors each byte of the key with each byte of the input (that is a random 16 bytes block) to get a state; for each state's byte it does generate four random bytes; it divides the state's byte for each of the four random bytes in GF(256) and creates an array with the division result (that I will call inp) and the four bytes. So at the end there are 16 arrays of 5 elements each. Lastly there is the inversion alorithm that inverts in GF(256) each byte of each array. The power traces given are about the inversion phase. After learning a thing or two about modular arithmetic I understood the problem. Inverting 0 in GF gives always 0 and it's impossible to get 0 in a division if the dividend itself isn't 0. That means that if key[i] == input[i], for a generic i and a generic input, then their xor will be 0 and in the trace there will be the power consume of a 0. There are 5000 traces, that means nearly 20 input for each byte in each position. I decided to retrieve the key by bruteforcing a byte at a time, gathering all the traces which inputs have that byte in that position and observing the values around the point. A nearly perfect match between the traces means a correct byte for the key. But where should I've looked? I made a python script to analyze the traces: the points where there is the inversion must be pretty random through the traces while the others should be pretty standard since they rappresents the same operations.
+I opened the file .py to see what the implementation written by Myster Mask does. Basically it xors each byte of the key with each byte of the input (that is a random 16 bytes block) to get a state; for each state's byte it generates four random bytes; it divides the state's byte by each of the four random bytes in GF(256) and creates an array with the division result (that I will call inp) and the four bytes. So at the end there are 16 arrays of 5 elements each. Lastly there is the inversion algorithm that inverts in GF(256) each byte of each array. The power traces given are about the inversion phase. After learning a thing or two about modular arithmetic I understood the problem. Inverting 0 in GF gives always 0 and it's impossible to get 0 in a division if the dividend itself isn't 0. That means that if key[i] == input[i], for a generic i and a generic input, then their xor will be 0 and in the trace there will be the power consumption of a 0. There are 5000 traces, that means nearly 20 inputs for each byte in each position. I decided to retrieve the key by bruteforcing a byte at a time, gathering all the traces whose inputs have that byte in that position and observing the values around the point. A nearly perfect match between the traces means a correct byte for the key. But where should I look? I made a python script to analyze the traces: the points where there is the inversion must be pretty random through the traces while the others should be pretty standard since they represent the same operations.
 
 ```python
 import sys
@@ -59,7 +59,7 @@ print("positions:", peaks.tolist())
 print("distances :", np.diff(peaks).tolist())
 ```
 
-The results was better than I imagined: starting from time 36, all inversion are 56 times distant from each other. Knowing where to look it wasn't hard to put my plan to practice.
+The result was better than I imagined: starting from time 36, all inversions are 56 times distant from each other. Knowing where to look it wasn't hard to put my plan into practice.
 
 ```python
 import json

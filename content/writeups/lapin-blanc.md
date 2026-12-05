@@ -21,10 +21,12 @@ This challenge is made of a docker file to run the server locally, it's complete
 
 ## Solution
 
-I tried to connect to the server and to send some random chars and I saw that the server gives the timestamps of when it sarts to elaborate an input and when it finish to do it. It's clear this is vulnerable to a time-based side channel attack. There where multiple possibility so here's my assumptions: it's clear that to be vulnerable the server must validate a char at the time but it's possible there is a strlen to validate the length before checking the chars so the first thing I wanted to do was verify the presence of strlen. Then there are three possibilities:  - the passphrase is the same each session
-- the passphrase changes each session but its length it's constant
-- the passphrase change each session and so does its length
- To do so I wrote a python script to discover which case it is. If I discovered a strlen I could understand if it's one of the first two cases or it's the third one; If there wasn't a strlen I could understand if it's the first case or one of the latter two. 
+I tried to connect to the server and to send some random chars and I saw that the server gives the timestamps of when it starts to process an input and when it finishes. It's clear this is vulnerable to a time-based side channel attack. There were multiple possibilities so here are my assumptions: it's clear that to be vulnerable the server must validate a char at a time but it's possible there is a strlen to validate the length before checking the chars so the first thing I wanted to do was verify the presence of strlen. Then there are three possibilities:
+- the passphrase is the same each session
+- the passphrase changes each session but its length is constant
+- the passphrase changes each session and so does its length
+
+To do so I wrote a python script to discover which case it is. If I discovered a strlen I could understand if it's one of the first two cases or it's the third one; if there wasn't a strlen I could understand if it's the first case or one of the latter two. 
 
  ```python
 from pwn import *
@@ -82,7 +84,7 @@ My idea was to test if there is a strlen with a reasonable length (max 40 chars)
 
 <img src="/images/writeups/3823abf9-1eb7-4d25-bdbb-bf373a291fa4.png" alt="Figure from the Lapin Blanc writeup" width="1759" height="839" loading="lazy">
 
-It didn't seem to be a strlen, I ran the script a couple of times and the values were always pretty equal. Instead, the char bruteforce has a clearly spike when the first character is "I". I ran it a couple of times and it was always "I". My conclusion was that there isn't a strlen and that the passphrase is constant. Still I didn't know the length so I did the laziest thing I could think of: after each bruteforce I added the new char to the ones already discovered and I printed the whole passphrase until then. I chose a pretty big range (60) with the intention to stop when I started seeing gibberish.
+It didn't seem to be a strlen, I ran the script a couple of times and the values were always pretty equal. Instead, the char bruteforce has a clear spike when the first character is "I". I ran it a couple of times and it was always "I". My conclusion was that there isn't a strlen and that the passphrase is constant. Still I didn't know the length so I did the laziest thing I could think of: after each bruteforce I added the new char to the ones already discovered and I printed the whole passphrase until then. I chose a pretty big range (60) with the intention to stop when I started seeing gibberish.
 
 ```python
 from pwn import *

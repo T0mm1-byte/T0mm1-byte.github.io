@@ -14,14 +14,14 @@ With the location of the underground bunker secured, the crew embarks on the nex
 
 ## Overview
 
-This challenge is composed by four .vhdl files and one .png file.
+This challenge is composed of four .vhdl files and one .png file.
 
 ## Solution
 
-The .png file shows a schematic of the device. The key.vhdl module simply gives a constant 16 bit value (KEY) as output. The encryption.vhdl module takes as input KEY and the user's input (INPUT), does some simple operations and gives a 16 bit value (ENCRYPTED) as output. The backdoor.vhdl module takes INPUT as input and checks if it's equal to a constant 16 bit value (BACKDOOR). If INPUT == BACKDOOR the module gives '1' as input, else '0'. The tpm.vhdl module implements the logic of the whole device. It checks the backdoor module's: if it's '0' the output is ENCRYPTED, if it's '1' the output is KEY. So the way to activate the backdoor is simply to send BACKDOOR as INPUT. I opened the connection and did that.
+The .png file shows a schematic of the device. The key.vhdl module simply gives a constant 16 bit value (KEY) as output. The encryption.vhdl module takes as input KEY and the user's input (INPUT), does some simple operations and gives a 16 bit value (ENCRYPTED) as output. The backdoor.vhdl module takes INPUT as input and checks if it's equal to a constant 16 bit value (BACKDOOR). If INPUT == BACKDOOR the module gives '1' as output, else '0'. The tpm.vhdl module implements the logic of the whole device. It checks the backdoor module's output: if it's '0' the output is ENCRYPTED, if it's '1' the output is KEY. So the way to activate the backdoor is simply to send BACKDOOR as INPUT. I opened the connection and did that.
 
 
 
 
 
-I got the flag *HTP{4_7yp1c41_53cu23_TPM_ch1p}*
+I got the flag *HTB{4_7yp1c41_53cu23_TPM_ch1p}*

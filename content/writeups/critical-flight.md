@@ -14,7 +14,7 @@ Your team has assigned you to a mission to investigate the production files of P
 
 ## Overview
 
-This challenge is composed by thirteen .gbr files
+This challenge is composed of thirteen .gbr files.
 
 ## Solution
 

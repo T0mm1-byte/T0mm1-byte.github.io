@@ -14,7 +14,7 @@ A Roman device speaks with a flash memory over SPI, but something feels off. Som
 
 ## Overview
 
-This challenge is composed by a .sal file.
+This challenge is composed of a .sal file.
 
 ## Solution
 
@@ -60,7 +60,7 @@ The result is:
 
 <img src="/images/writeups/fba52e26-7caf-4a71-9272-2aa14ac58274.png" alt="Figure from the Roman Wire writeup" width="420" height="67" loading="lazy">
 
-The first block is useless. The third one contains the encrypted flag. The second one suggests to read the third block as an ancient roman: it's a clear reference to Caesar's cipher. Knowing that the flag format is "ASIS{}" I added these lines at the previous script:
+The first block is useless. The third one contains the encrypted flag. The second one suggests to read the third block as an ancient Roman: it's a clear reference to Caesar's cipher. Knowing that the flag format is "ASIS{}" I added these lines to the previous script:
 
 ```python
     flag = ""

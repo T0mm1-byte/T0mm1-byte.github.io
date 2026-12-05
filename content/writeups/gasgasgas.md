@@ -15,7 +15,7 @@ Someone has been sending messages to the dash of my car, a 2007 Volvo S60. I man
 
 ## Overview
 
-This challenge is composed by a .csv file.
+This challenge is composed of a .csv file.
 
 ## Solution
 
@@ -27,15 +27,15 @@ I searched for the protocol used by Volvo and found that it's CAN Bus.
 
 <img src="/images/writeups/14021560-eadd-4db7-a91c-3eac0db1cd99.png" alt="Figure from the gasgasgas writeup" width="892" height="136" loading="lazy">
 
-In particular I saw that the DIM (dash) uses the LS CAN with a frequency of 125Kbps. Since there are the timestamps in the .csv I saw that the difference between two of them is 4 microseconds, that means a sampling frequency of 250Kbps and so 2 sample for each bit transmitted.
+In particular I saw that the DIM (dash) uses the LS CAN with a frequency of 125Kbps. Since there are the timestamps in the .csv I saw that the difference between two of them is 4 microseconds, that means a sampling frequency of 250Kbps and so 2 samples for each bit transmitted.
 
 <img src="/images/writeups/06bc92ab-f406-44d5-a2ae-54553249f208.png" alt="Figure from the gasgasgas writeup" width="861" height="283" loading="lazy">
 
-How are the bits encoded? There are two channels: CAN Low and CAN High. When their voltage difference is smaller than a specific treshold the bit is recessive (1), when is bigger the bit is dominant (0).
+How are the bits encoded? There are two channels: CAN Low and CAN High. When their voltage difference is smaller than a specific threshold the bit is recessive (1), when it is bigger the bit is dominant (0).
 
 <img src="/images/writeups/f58b08ed-5042-4261-8022-f39d613e16b9.png" alt="Figure from the gasgasgas writeup" width="851" height="717" loading="lazy">
 
-The next thing I looked for was the layer 2 protocol to exchange frames. There are 4 types of frames: data, remote, error and overload. After I read the whole datasheet (link in sources.md) I tried to understand which type of frames I was looking at by measure their length. At the end of each data and remote frame there is the End of Frame, that consists in 7 bit set to 1, and then there is a interframe space made of at least 3 bit set to 1. The Start of Frame is always a bit set to 0. This means I could roughly measure the size of each frame using the distance between the first and the last 0 before a long sequence of 1s. I found 13 frames and their length was between 127 and 133 bits. It's important to consider the stuffing: in a frame 6 consecutive identical bits are considered an error so if there are 5 consecutive identical bits the protocol adds a complementary bit. In the decoding phase the stuffing bits must be removed. I thought that the frames I found were of the same type and the length difference was caused by stuffing. So I wrote a script to measure each frame before and after the destuffing.
+The next thing I looked for was the layer 2 protocol to exchange frames. There are 4 types of frames: data, remote, error and overload. After I read the whole datasheet ([CAN 2.0B specification](https://affon.narod.ru/CAN/CAN20B.pdf)) I tried to understand which type of frames I was looking at by measuring their length. At the end of each data and remote frame there is the End of Frame, that consists of 7 bits set to 1, and then there is an interframe space made of at least 3 bits set to 1. The Start of Frame is always a bit set to 0. This means I could roughly measure the size of each frame using the distance between the first and the last 0 before a long sequence of 1s. I found 13 frames and their length was between 127 and 133 bits. It's important to consider the stuffing: in a frame 6 consecutive identical bits are considered an error so if there are 5 consecutive identical bits the protocol adds a complementary bit. In the decoding phase the stuffing bits must be removed. I thought that the frames I found were of the same type and the length difference was caused by stuffing. So I wrote a script to measure each frame before and after the destuffing.
 
 ```python
 import csv
@@ -71,28 +71,28 @@ with open('gas.csv', mode='r', encoding='utf-8') as file:
         print(f"message destuffed: {message}\nlength: {len(message)}\n\n")
 ```
 
-The results was exactly what I expected. Each frame was made of 120/121 bits.
+The result was exactly what I expected. Each frame was made of 120/121 bits.
 
 <img src="/images/writeups/cf2cc2a1-fde2-4598-8910-04be68654c9d.png" alt="Figure from the gasgasgas writeup" width="1721" height="936" loading="lazy">
 
 The only frame that could have this size is a Data Frame Extended with 8 bytes of data. The structure is:
 
 - Start of Frame: 1 bit (always 0)
-- Base Identifier: 11 bit (the first 7 bit can't be all 1s)
+- Base Identifier: 11 bits (the first 7 bits can't be all 1s)
 - SRR: 1 bit (always 1)
 - IDE: 1 bit (always 1)
-- Extended Identifier: 18 bit
+- Extended Identifier: 18 bits
 - RTR: 1 bit (always 0)
 - r1 and r0: 2 bits (always 00)
-- Data Length: 4 bit (can't be bigger than 1000)
+- Data Length: 4 bits (can't be bigger than 1000)
 - Data: 8 bit * n, where n is the value of Data Length
-- CRC Sequence: 15 bit
-- CRC Delimeter: 1 bit (always 1)
+- CRC Sequence: 15 bits
+- CRC Delimiter: 1 bit (always 1)
 - ACK Slot: 1 bit (always 0)
-- ACK Delimeter: 1 bit (always 1)
+- ACK Delimiter: 1 bit (always 1)
 - End of Frame: 7 bits (always 1s)
 
-Without the last 3 fields and considering 64 bits of Data (Data Length = 1000) the frame size is 120 bits (excluding the series of 1s at the end of the frame). At this point I was sure I was looking at data frames and that probably the flag was in the Data field so I wrote a script to show each field of the ustuffed frames. Unfortunately, the results were completely off with almost every field containing wrong bits. I tried to reverse the order of frames and bits and somehow it worked.
+Without the last 3 fields and considering 64 bits of Data (Data Length = 1000) the frame size is 120 bits (excluding the series of 1s at the end of the frame). At this point I was sure I was looking at data frames and that probably the flag was in the Data field so I wrote a script to show each field of the unstuffed frames. Unfortunately, the results were completely off with almost every field containing wrong bits. I tried to reverse the order of frames and bits and somehow it worked.
 
 ```python
 import csv
@@ -140,7 +140,7 @@ with open('gas.csv', mode='r', encoding='utf-8') as file:
 
 <img src="/images/writeups/740d329a-48db-49ac-818c-dfc19631ac54.png" alt="Figure from the gasgasgas writeup" width="1624" height="702" loading="lazy">
 
-I really don't know why it works. The timestamps show that the samples are arranged in the .csv from most recent to least recent so the first bits of each frame should be those with the biggest row index (for each range) and not viceversa. Maybe the timestamps are a decoy? Who knows. Still, at this point I had 13 correct data frames and I tried to print them.
+I really don't know why it works. The timestamps show that the samples are arranged in the .csv from most recent to least recent so the first bits of each frame should be those with the biggest row index (for each range) and not vice versa. Maybe the timestamps are a decoy? Who knows. Still, at this point I had 13 correct data frames and I tried to print them.
 
 ```python
 data = [
@@ -171,20 +171,12 @@ The result was:
 
 <img src="/images/writeups/75051fc9-a978-49ee-9f45-abf4d27fc294.png" alt="Figure from the gasgasgas writeup" width="972" height="27" loading="lazy">
 
-I thought there were some wrong chars so I looked for "D!ecode" in the data matrix I did and excluded the column with that "!" from the printing. the result was:
+I thought there were some wrong chars so I looked for "D!ecode" in the data matrix I built and excluded the column with that "!" from the printing. The result was:
 
 <img src="/images/writeups/74ee99bb-8aa1-4680-8cb2-360684bfb61e.png" alt="Figure from the gasgasgas writeup" width="815" height="24" loading="lazy">
 
-Then I concatenated the two base64 parts and decode it
+Then I concatenated the two base64 parts and decoded it
 
 <img src="/images/writeups/703ca7c1-0102-421b-824a-ae2b4398e2af.png" alt="Figure from the gasgasgas writeup" width="706" height="70" loading="lazy">
 
 I got the flag *crew{st3p_0N_tHe_g4s!}*
-
-## Sources
-
-Volvo electronics: <https://www.volvoclub.org.uk/tech/S40MY2005-Electrical.pdf>
-
-CAN Bus (physical layer): <https://www.volvoclub.org.uk/tech/S40MY2005-Electrical.pdf>
-
-CAN Bus (datasheet): <https://affon.narod.ru/CAN/CAN20B.pdf>

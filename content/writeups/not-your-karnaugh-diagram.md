@@ -17,7 +17,7 @@ flag format: QnQSec{1111 1111 1111 1111} (binary)
 
 ## Overview
 
-This challenge is composed by a .pdf file.
+This challenge is composed of a .pdf file.
 
 ## Solution
 
