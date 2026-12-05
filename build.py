@@ -46,6 +46,26 @@ def load_section(section):
     return sorted(pages, key=lambda p: (p["date"], p["title"]), reverse=True)
 
 
+def link_series(pages):
+    """Tie multi-part projects together and return the pages to list.
+
+    A hub page has `series: <id>` and no `part`; each part has the same
+    `series` plus `part: <n>`. Parts are reachable from their hub only.
+    """
+    hubs = {p["series"]: p for p in pages if "series" in p and "part" not in p}
+    parts = [p for p in pages if "part" in p]
+    for hub in hubs.values():
+        hub["parts"] = sorted((p for p in parts if p["series"] == hub["series"]), key=lambda p: p["part"])
+        for i, part in enumerate(hub["parts"]):
+            part.update(hub=hub, total=len(hub["parts"]),
+                        prev=hub["parts"][i - 1] if i else None,
+                        next=hub["parts"][i + 1] if i + 1 < len(hub["parts"]) else None)
+    orphans = [p["slug"] for p in parts if "hub" not in p]
+    if orphans:
+        raise SystemExit(f"Parts without a hub page: {orphans}")
+    return [p for p in pages if "part" not in p]
+
+
 def uart_trace(text, bit=12, high=8, low=38):
     """Draw `text` as its real UART 8N1 waveform (idle high, LSB first) for the home page."""
     x, y, points, labels = 0, high, [(0, high)], []
@@ -91,6 +111,8 @@ def main():
         target.write_text(env.get_template(template).render(**ctx), encoding="utf-8")
 
     projects, challenges, writeups = map(load_section, ("projects", "challenges", "writeups"))
+    all_projects = projects
+    projects = link_series(projects)
 
     types = [t for t, _ in Counter(p["type"] for p in writeups).most_common()]
     used = {p["difficulty"] for p in writeups}
@@ -100,7 +122,7 @@ def main():
     render("challenges.html", "challenges/index.html", nav="challenges", title="Challenges", pages=challenges)
     render("writeups.html", "writeups/index.html", nav="writeups", title="Writeups", pages=writeups,
            types=types, difficulties=[d for d in DIFFICULTIES if d in used])
-    for page in projects + challenges + writeups:
+    for page in all_projects + challenges + writeups:
         render("page.html", f"{page['section']}/{page['slug']}/index.html",
                nav=page["section"], title=page["title"], page=page)
     render("404.html", "404.html", nav="", title="Not found")

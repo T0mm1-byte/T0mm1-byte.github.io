@@ -2,11 +2,14 @@
 {% block main %}
 <article>
   <header>
-    <p class="label"><a href="/{{ page.section }}/">{{ page.section | capitalize }}</a></p>
+    <p class="label"><a href="/{{ page.section }}/">{{ page.section | capitalize }}</a>{% if page.hub is defined %} / <a href="{{ page.hub.url }}">{{ page.hub.title }}</a>{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary is defined %}<p class="lede">{{ page.summary }}</p>{% endif %}
     <dl class="spec">
-      {% for key, label in [("ctf", "CTF"), ("type", "Type"), ("category", "Category"), ("difficulty", "Difficulty"), ("author", "Author"), ("language", "Language"), ("requires", "Requires"), ("license", "License")] %}
+      {% if page.hub is defined %}
+      <div><dt>Series</dt><dd>Part {{ page.part }} of {{ page.total }}</dd></div>
+      {% endif %}
+      {% for key, label in [("ctf", "CTF"), ("type", "Type"), ("category", "Category"), ("difficulty", "Difficulty"), ("author", "Author"), ("language", "Language"), ("requires", "Requires"), ("license", "License"), ("status", "Status")] %}
       {% if page[key] is defined %}
       <div><dt>{{ label }}</dt><dd>{{ page[key] }}</dd></div>
       {% endif %}
@@ -17,5 +20,21 @@
   <div class="prose">
     {{ page.html | safe }}
   </div>
+  {% if page.parts is defined %}
+  <section class="parts">
+    <h2>Parts</h2>
+    <ol class="rows">
+      {% for p in page.parts %}
+      <li><a href="{{ p.url }}"><span class="name">{{ p.title }}</span><span class="dim wide">{{ p.summary }}</span><span class="dim">{{ p.date.strftime("%b %Y") }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  {% if page.hub is defined %}
+  <nav class="pager">
+    {% if page.prev %}<a href="{{ page.prev.url }}">← {{ page.prev.title }}</a>{% else %}<a href="{{ page.hub.url }}">← {{ page.hub.title }}</a>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url }}">{{ page.next.title }} →</a>{% elif page.hub.status is defined and page.hub.status == "In progress" %}<span class="dim next">Next part coming soon</span>{% endif %}
+  </nav>
+  {% endif %}
 </article>
 {% endblock %}
