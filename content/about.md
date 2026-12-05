@@ -17,8 +17,10 @@ I [solve challenges](/writeups/) across these areas, and I've also [written a fe
 
 The ChipWhisperer-Nano can only target its on-board STM32F0, but it still gives me hands-on experience with the Python libraries and methods used to work with NewAE's widely used tools.
 
+I also work independently to some [projects](/projects/) about hardware security that I may then transform in hardware challenges.
+
 ## What's next
 
-I'd like to work in IoT/embedded or automotive security, either by performing side-channel attacks and fault injection on real targets and extracting and analyzing firmware, or by developing secure firmware and FPGA/ASIC cryptographic engines. The EU's Cyber Resilience Act is opening up many paths here, certification labs among them.
+I'd like to work in IoT/embedded or automotive security, either on the evaluation side, testing devices in a certification lab with side-channel attacks, fault injection and firmware analysis, or on the design side, developing secure firmware and FPGA/ASIC cryptographic engines.
 
-I'm currently available for part-time work alongside my studies.
+I'm currently open to internships and part-time roles where I can put my skills into practice and keep learning in the field.
